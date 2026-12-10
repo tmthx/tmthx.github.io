@@ -312,6 +312,7 @@ filtered_bibtex_keywords:
     pdf,
     poster,
     preview,
+    preview_zoom,
     selected,
     slides,
     supp,

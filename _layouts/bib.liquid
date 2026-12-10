@@ -31,7 +31,14 @@
           {% assign preview_url = entry.preview | prepend: '/assets/img/publications_preview/' | relative_url %}
         {% endunless %}
         <div class="preview z-depth-1 rounded">
-          <img src="{{ preview_url }}" alt="Preview of {{ entry.title | escape }}" data-zoomable>
+          <img
+            src="{{ preview_url }}"
+            alt="Preview of {{ entry.title | escape }}"
+            data-zoomable
+            {% if entry.preview_zoom %}
+              data-zoom-scale="{{ entry.preview_zoom }}"
+            {% endif %}
+          >
         </div>
       {% endif %}
     </div>

@@ -18,8 +18,13 @@ $(document).ready(function () {
     const availableHeight = clientHeight - top - bottom;
     const minVerticalPadding = Math.max(20, availableHeight * 0.05);
     const previewSize = Math.min(800, clientWidth - 32, availableHeight - 2 * minVerticalPadding);
-    const verticalPadding = (availableHeight - previewSize) / 2;
-    const sidePadding = (clientWidth - previewSize) / 2;
+    const zoomScale = Math.max(1, Number(target.dataset.zoomScale) || 1);
+    const aspectRatio = target.naturalWidth / target.naturalHeight;
+    const imageWidth = previewSize * zoomScale * Math.min(1, aspectRatio);
+    const imageHeight = (previewSize * zoomScale) / Math.max(1, aspectRatio);
+    const fit = Math.min(1, (clientWidth - 32) / imageWidth, (availableHeight - 2 * minVerticalPadding) / imageHeight);
+    const verticalPadding = (availableHeight - imageHeight * fit) / 2;
+    const sidePadding = (clientWidth - imageWidth * fit) / 2;
 
     medium_zoom.update({
       container: { top: top + verticalPadding, bottom: bottom + verticalPadding, left: sidePadding, right: sidePadding },
